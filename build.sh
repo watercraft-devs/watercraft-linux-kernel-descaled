@@ -19,6 +19,12 @@ hail "recording baseline kernel version, name, and rust status"
 kernelname="$(uname -r )"
 kernelversion="$(apt policy linux-image-amd64 2>/dev/null | awk '/Installed:/{print $2}')"
 
+if [[ "${kernelname%%+*}" != "${kernelversion%-*}" ]]; then
+	hail "You are currently on this kernel: $kernelname. The targeted kernel to build is: $kernelversion."
+	hail "Run a full upgrade (sudo apt update && sudo apt full-upgrade -y) and reboot into the targeted kernel."
+	exit 1
+fi
+
 #printf "\n%s\n" "$kernelversion"
 
 kerneldir="linux-${kernelversion%-*}"
